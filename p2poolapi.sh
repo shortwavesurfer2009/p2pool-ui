@@ -139,4 +139,3 @@ cat <<EOF > /var/www/html/p2pool/index.html
 	</body>
 </html>
 EOF
--H "User-Agent: p2pool-ui (+https://github.com/shortwavesurfer2009/p2pool-ui)"
