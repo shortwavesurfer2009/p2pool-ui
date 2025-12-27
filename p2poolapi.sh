@@ -3,25 +3,25 @@ miner="459hQmByGGyZaSSV51vygKdfBkAoyVHhjTq65bUipJADN915JXZxq6fNxjbBUVzGvPMm8iXQT
 APIRoot="https://nano.p2pool.observer/api"
 #
 #Get Pool Info from API
-PoolInfo=$(curl --silent "$APIRoot/pool_info")
+PoolInfo=$(curl --silent -H "User-Agent: p2pool-ui (+https://github.com/shortwavesurfer2009/p2pool-ui)" "$APIRoot/pool_info")
 MoneroVersion=$(echo $PoolInfo |jq -r '.versions | "Monero: \(.monero.version) released " + if (now-.monero.timestamp-86400) < 0 then "\((now-.monero.timestamp-86400) | strftime("000 days %H hours")) ago" else "\((now-.monero.timestamp-86400) | strftime("%j days %H hours")) ago" end')
 P2PoolVersion=$(echo $PoolInfo |jq -r '.versions | "P2Pool: \(.p2pool.version) released " + if (now-.p2pool.timestamp-86400) < 0 then "\((now-.p2pool.timestamp-86400) | strftime("000 days %H hours")) ago" else "\((now-.p2pool.timestamp-86400) | strftime("%j days %H hours")) ago" end')
 #echo $PoolInfo
 #
 #Get Current Window Shares from API
-WindowShares=$(curl --silent "$APIRoot/side_blocks_in_window/$miner")
+WindowShares=$(curl --silent -H "User-Agent: p2pool-ui (+https://github.com/shortwavesurfer2009/p2pool-ui)" "$APIRoot/side_blocks_in_window/$miner")
 WindowSharesCount=$(echo $WindowShares |grep -o 'main_height' |wc -l)
 #WindowSharesTable=$(echo $WindowShares |jq -r '.[] | "<tr><td>\(.main_height)</td><td>\(.side_height)</td><td>" + if (now-.timestamp-86400) < 0 then "\((now-.timestamp-86400) | strftime("000:%H:%M")) ago" else "\((now-.timestamp-86400) | strftime("%j:%H:%M")) ago" end + "</td></tr>"')
 #echo $WindowShares
 #
 #Get Day Shares from API
-DayShares=$(curl --silent "$APIRoot/side_blocks_in_window/$miner?window=8300")
+DayShares=$(curl --silent -H "User-Agent: p2pool-ui (+https://github.com/shortwavesurfer2009/p2pool-ui)" "$APIRoot/side_blocks_in_window/$miner?window=8300")
 DaySharesCount=$(echo $DayShares |grep -o 'main_height' |wc -l)
 DaySharesTable=$(echo $DayShares |jq -r '.[] | "<tr><td>\(.main_height)</td><td>\(.side_height)</td><td>" + if (now-.timestamp-86400) < 0 then "\((now-.timestamp-86400) | strftime("000:%H:%M")) ago" else "\((now-.timestamp-86400) | strftime("%j:%H:%M")) ago" end + "</td></tr>"')
 #echo $DayShares
 #
 #Get Payouts from API
-Payouts=$(curl --silent "$APIRoot/payouts/$miner?search_limit=5")
+Payouts=$(curl --silent -H "User-Agent: p2pool-ui (+https://github.com/shortwavesurfer2009/p2pool-ui)" "$APIRoot/payouts/$miner?search_limit=5")
 PayoutsTable=$(echo $Payouts |jq -r '.[] | "<tr><td>\(.main_height)</td><td>\(.side_height)</td><td>" + if (now-.timestamp-86400) < 0 then "\((now-.timestamp-86400) | strftime("000:%H:%M")) ago" else "\((now-.timestamp-86400) | strftime("%j:%H:%M")) ago" end + "</td></tr>"')
 #
 #Generate Web Page
@@ -139,3 +139,4 @@ cat <<EOF > /var/www/html/p2pool/index.html
 	</body>
 </html>
 EOF
+-H "User-Agent: p2pool-ui (+https://github.com/shortwavesurfer2009/p2pool-ui)"
